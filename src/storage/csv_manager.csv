@@ -1,0 +1,18 @@
+from dataclasses import asdict
+
+import pandas as pd
+
+
+class CSVManager:
+
+    @staticmethod
+    def save(records, filename):
+
+        df = pd.DataFrame(
+            [asdict(r) for r in records]
+        )
+
+        df.to_csv(
+            filename,
+            index=False
+        )
